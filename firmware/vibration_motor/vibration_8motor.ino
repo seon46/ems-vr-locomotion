@@ -17,13 +17,13 @@
  *   LB = 小趾球 (Little-toe Ball)
  *
  * ピン割り当て:
- *   GPIO25 (A1) → 右踵内側 (RHI)
- *   GPIO26 (A0) → 右踵外側 (RHO)
- *   GPIO27      → 右母趾球 (RBB)
+ *   GPIO32      → 右踵内側 (RHI)
+ *   GPIO33      → 右踵外側 (RHO)
+ *   GPIO15      → 右母趾球 (RBB)
  *   GPIO14      → 右小趾球 (RLB)
- *   GPIO32 (A7) → 左踵内側 (LHI)
- *   GPIO33 (A9) → 左踵外側 (LHO)
- *   GPIO15      → 左母趾球 (LBB)
+ *   GPIO25 (A1) → 左踵内側 (LHI)
+ *   GPIO26 (A0) → 左踵外側 (LHO)
+ *   GPIO13      → 左母趾球 (LBB)
  *   GPIO4  (A5) → 左小趾球 (LLB)
  *
  * UDPコマンド:
@@ -45,13 +45,13 @@ const int   udpPort  = 8266;
 WiFiUDP udp;
 
 // ===== モーターピン設定 =====
-#define M_RHI  25   // 右踵内側 (Right Heel Inner)
-#define M_RHO  26   // 右踵外側 (Right Heel Outer)
-#define M_RBB  27   // 右母趾球 (Right Big-toe Ball)
+#define M_RHI  32   // 右踵内側 (Right Heel Inner)
+#define M_RHO  33   // 右踵外側 (Right Heel Outer)
+#define M_RBB  15   // 右母趾球 (Right Big-toe Ball)
 #define M_RLB  14   // 右小趾球 (Right Little-toe Ball)
-#define M_LHI  32   // 左踵内側 (Left Heel Inner)
-#define M_LHO  33   // 左踵外側 (Left Heel Outer)
-#define M_LBB  15   // 左母趾球 (Left Big-toe Ball)
+#define M_LHI  25   // 左踵内側 (Left Heel Inner)
+#define M_LHO  26   // 左踵外側 (Left Heel Outer)
+#define M_LBB  13   // 左母趾球 (Left Big-toe Ball)
 #define M_LLB   4   // 左小趾球 (Left Little-toe Ball)
 
 const int motorPins[] = {M_RHI, M_RHO, M_RBB, M_RLB, M_LHI, M_LHO, M_LBB, M_LLB};
