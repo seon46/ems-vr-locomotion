@@ -113,7 +113,17 @@ public class VibrationTrigger : MonoBehaviour
 
         string stateName = gait != null ? gait.walkingStateName : "Walking";
         AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
-        if (!state.IsName(stateName)) { lastPhase = -1f; return; }
+        if (!state.IsName(stateName))
+        {
+            // 歩行停止時に振動が残っていたら全停止
+            if (lastPhase >= 0f)
+            {
+                for (int i = 0; i < 8; i++) currentPWM[i] = 0;
+                SendVibPacket();
+            }
+            lastPhase = -1f;
+            return;
+        }
 
         float phase = Mathf.Repeat(state.normalizedTime, 1f);
 
