@@ -42,6 +42,11 @@ const char* ssid     = "YOUR_SSID";
 const char* password = "YOUR_PASSWORD";
 const int   udpPort  = 8266;
 
+// ===== 固定IP設定 =====
+IPAddress localIP(192, 168, 11, 2);
+IPAddress gateway(192, 168, 11, 1);
+IPAddress subnet(255, 255, 255, 0);
+
 WiFiUDP udp;
 
 // ===== モーターピン設定 =====
@@ -75,7 +80,8 @@ void setup() {
         ledcWrite(motorPins[i], 0);
     }
 
-    // WiFi接続
+    // WiFi接続（固定IP）
+    WiFi.config(localIP, gateway, subnet);
     WiFi.begin(ssid, password);
     Serial.print("Connecting to WiFi");
     while (WiFi.status() != WL_CONNECTED) {
