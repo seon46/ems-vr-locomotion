@@ -23,7 +23,7 @@
  *   GPIO14      → 右小趾球 (RLB)
  *   GPIO25 (A1) → 左踵内側 (LHI)
  *   GPIO26 (A0) → 左踵外側 (LHO)
- *   GPIO13      → 左母趾球 (LBB)
+ *   GPIO21      → 左母趾球 (LBB)
  *   GPIO4  (A5) → 左小趾球 (LLB)
  *
  * UDPコマンド:
@@ -56,7 +56,7 @@ WiFiUDP udp;
 #define M_RLB  14   // 右小趾球 (Right Little-toe Ball)
 #define M_LHI  25   // 左踵内側 (Left Heel Inner)
 #define M_LHO  26   // 左踵外側 (Left Heel Outer)
-#define M_LBB  13   // 左母趾球 (Left Big-toe Ball)
+#define M_LBB  21   // 左母趾球 (Left Big-toe Ball)
 #define M_LLB   4   // 左小趾球 (Left Little-toe Ball)
 
 const int motorPins[] = {M_RHI, M_RHO, M_RBB, M_RLB, M_LHI, M_LHO, M_LBB, M_LLB};
